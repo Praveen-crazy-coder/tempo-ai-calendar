@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tempo — AI Calendar Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">T</div>
+      <div>
+        <div class="brand-name">Tempo</div>
+        <div class="brand-sub">AI copilot for your calendar</div>
+      </div>
+    </div>
+    <div class="week-nav">
+      <button class="btn ghost" id="today">Today</button>
+      <button class="icon-btn" id="prev" aria-label="Previous week">‹</button>
+      <button class="icon-btn" id="next" aria-label="Next week">›</button>
+      <div class="week-label" id="weekLabel"></div>
+    </div>
+    <div class="account">
+      <span class="badge" id="sourceBadge">Demo calendar</span>
+      <button class="btn ghost" id="resetDemo" title="Restore the seeded demo calendar">Reset demo</button>
+      <button class="btn primary" id="connect">Connect Google Calendar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="calendar">
+      <div class="cal-head" id="calHead"></div>
+      <div class="cal-allday" id="calAllDay"></div>
+      <div class="cal-body" id="calBody">
+        <div class="hours" id="hours"></div>
+        <div class="days" id="days"></div>
+      </div>
+      <div class="legend">
+        <span><i class="sw meeting"></i>Meeting</span>
+        <span><i class="sw external"></i>External</span>
+        <span><i class="sw focus"></i>Focus</span>
+        <span><i class="sw personal"></i>Personal</span>
+        <span><i class="sw conflict"></i>Conflict</span>
+        <span><i class="sw ghost"></i>Proposed by Tempo</span>
+      </div>
+    </section>
+
+    <aside class="copilot">
+      <section class="insights" id="insights">
+        <div class="section-title">
+          <span>This week at a glance</span>
+          <button class="link" id="toggleIssues">Hide</button>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <ul class="issues" id="issues"></ul>
+      </section>
+
+      <section class="chat">
+        <div class="section-title">
+          <span>Ask Tempo</span>
+          <button class="link" id="resetChat">New chat</button>
+        </div>
+        <div class="messages" id="messages"></div>
+        <div class="pending-bar hidden" id="pendingBar">
+          <span id="pendingCount"></span>
+          <div>
+            <button class="btn ghost small" id="dismissAll">Dismiss all</button>
+            <button class="btn primary small" id="applyAll">Apply all</button>
+          </div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <form class="composer" id="composer">
+          <textarea id="input" rows="1" placeholder="e.g. Find 30 min with Priya and Rahul next week, afternoons only"></textarea>
+          <button class="send" type="submit" aria-label="Send">➤</button>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <div class="popover hidden" id="popover"></div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
